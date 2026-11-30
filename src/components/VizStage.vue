@@ -10,6 +10,9 @@ import SearchViz from '../vis/SearchViz.vue'
 import TraceViz from '../vis/TraceViz.vue'
 import StructCardViz from '../vis/StructCardViz.vue'
 import StructArrayViz from '../vis/StructArrayViz.vue'
+import PointerViz from '../vis/PointerViz.vue'
+import PointerArrayViz from '../vis/PointerArrayViz.vue'
+import PointerParamViz from '../vis/PointerParamViz.vue'
 
 defineProps({ viz: { type: Object, required: true } })
 
@@ -24,7 +27,10 @@ const components = {
   search: SearchViz,
   trace: TraceViz,
   structcard: StructCardViz,
-  structarray: StructArrayViz
+  structarray: StructArrayViz,
+  pointer: PointerViz,
+  pointerarray: PointerArrayViz,
+  pointerparam: PointerParamViz
 }
 </script>
 

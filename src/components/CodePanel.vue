@@ -9,11 +9,18 @@ const props = defineProps({
 })
 const emit = defineEmits(['update:language'])
 
-const tabs = [
-  { id: 'pseudo', label: '伪代码' },
-  { id: 'c', label: 'C' },
-  { id: 'python', label: 'Python' }
-]
+const tabs = computed(() => {
+  const all = [
+    { id: 'pseudo', label: '伪代码' },
+    { id: 'c', label: 'C' },
+    { id: 'python', label: 'Python' }
+  ]
+  // 指针是 C 层概念，Python 没有对应语法
+  return props.demo.noPython ? all.filter(tab => tab.id !== 'python') : all
+})
+const tabNote = computed(() =>
+  props.demo.noPython ? 'Python 无指针概念' : '伪代码为教学主线'
+)
 
 const lines = computed(() =>
   props.language === 'pseudo'
@@ -48,7 +55,7 @@ const targetSkipped = computed(() =>
       >
         {{ tab.label }}
       </button>
-      <span class="tab-note">伪代码为教学主线</span>
+      <span class="tab-note">{{ tabNote }}</span>
     </div>
     <div class="code-lines">
       <div
