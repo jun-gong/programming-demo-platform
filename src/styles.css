@@ -363,6 +363,7 @@ g.active .flow-label { fill: var(--accent); font-weight: 800; }
 .trace-array-name { font-size: 11px; color: var(--muted); }
 .trace-array-cells { display: flex; gap: 4px; flex-wrap: wrap; }
 .trace-array-cell { font: 11px Consolas, monospace; border: 1px solid var(--border); border-radius: 5px; padding: 3px 7px; background: var(--bg); }
+.trace-records { display: flex; gap: 10px; flex-wrap: wrap; }
 .event-list { display: flex; flex-direction: column; gap: 4px; max-height: 150px; overflow: auto; }
 .event-row { display: flex; gap: 8px; font-size: 11px; padding: 4px 8px; border-radius: 5px; background: var(--bg); }
 .event-row.latest { background: var(--accent-soft); color: var(--accent); }
@@ -406,3 +407,48 @@ g.active .flow-label { fill: var(--accent); font-weight: 800; }
   .lab { padding: 14px; }
   .lab-side { grid-template-columns: 1fr; }
 }
+
+/* ---------- 循环常见错误警告 ---------- */
+.loop-warning {
+  width: 100%; max-width: 380px; text-align: center;
+  font-size: 12px; font-weight: 700; color: var(--gold);
+  background: rgba(240, 160, 32, 0.12); border: 1px solid var(--gold);
+  border-radius: 8px; padding: 7px 12px;
+}
+.loop-warning.danger { color: #e05252; border-color: #e05252; background: rgba(224, 82, 82, 0.1); }
+
+/* ---------- 结构体可视化 ---------- */
+.structcard-viz, .structarray-viz { width: 100%; }
+.struct-cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.struct-card {
+  min-width: 180px; border: 2px solid var(--border); border-radius: 12px;
+  background: var(--bg); overflow: hidden;
+}
+.struct-card-head {
+  padding: 8px 12px; background: var(--accent-soft);
+  border-bottom: 1px solid var(--border); font-size: 13px;
+}
+.struct-card-head strong { color: var(--accent); font-family: Consolas, monospace; }
+.struct-type { font-size: 11px; color: var(--muted); margin-left: 4px; }
+.struct-field {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 12px; font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.struct-field:last-child { border-bottom: 0; }
+.field-name { color: var(--muted); }
+.field-arrow { color: var(--muted); }
+.field-value { margin-left: auto; font-weight: 800; font-family: Consolas, monospace; }
+.struct-field.changed { background: rgba(240, 160, 32, 0.15); animation: row-flash 1s ease-out; }
+.struct-field.changed .field-value { color: var(--gold); }
+
+.struct-table { width: 100%; max-width: 420px; border-collapse: collapse; font-size: 13px; }
+.struct-table th {
+  background: var(--bg); color: var(--muted); font-weight: 600;
+  padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: center;
+}
+.struct-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: center; }
+.struct-table tr.current td { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.struct-table tr.best td { background: rgba(240, 160, 32, 0.12); }
+.struct-table tr.current.best td { background: rgba(79, 110, 247, 0.18); }
+.index-cell { font-family: Consolas, monospace; color: var(--muted); }
+.struct-legend { display: flex; gap: 16px; font-size: 11px; color: var(--muted); }

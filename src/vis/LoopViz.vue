@@ -11,7 +11,10 @@ const progress = computed(() => {
 
 <template>
   <div class="viz-content loop-viz">
-    <div class="viz-caption">循环迭代 · 每轮把 i 累加进 sum</div>
+    <div class="viz-caption">循环迭代 · 每轮把循环变量累加进 sum</div>
+    <div v-if="viz.warning" class="loop-warning" :class="{ danger: viz.danger }">
+      ⚠ {{ viz.warning }}
+    </div>
     <div class="loop-stats">
       <div class="stat"><span>n（目标）</span><strong>{{ viz.n }}</strong></div>
       <div class="stat"><span>i（当前）</span><strong>{{ viz.i ?? '—' }}</strong></div>
@@ -21,7 +24,7 @@ const progress = computed(() => {
     <div class="loop-table-wrap">
       <table class="loop-table">
         <thead>
-          <tr><th>轮次</th><th>i</th><th>累加前</th><th>累加后</th></tr>
+          <tr><th>轮次</th><th>循环变量</th><th>累加前</th><th>累加后</th></tr>
         </thead>
         <tbody>
           <tr v-for="(row, index) in viz.rows" :key="index" :class="{ latest: index === viz.rows.length - 1 }">

@@ -23,6 +23,27 @@ defineProps({ viz: { type: Object, required: true } })
         </div>
       </div>
     </div>
+    <div v-if="viz.records && viz.records.length > 0" class="trace-block">
+      <div class="trace-title">记录变量（字段变化会闪烁）</div>
+      <div class="trace-records">
+        <div v-for="rec in viz.records" :key="rec.label" class="struct-card">
+          <div class="struct-card-head">
+            <strong>{{ rec.label }}</strong>
+            <span class="struct-type">: {{ rec.typeName }}</span>
+          </div>
+          <div
+            v-for="field in rec.fields"
+            :key="field.name"
+            class="struct-field"
+            :class="{ changed: field.changed }"
+          >
+            <span class="field-name">{{ field.name }}</span>
+            <span class="field-arrow">→</span>
+            <span class="field-value">{{ field.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="trace-block">
       <div class="trace-title">执行轨迹（最近 8 步）</div>
       <div class="event-list">

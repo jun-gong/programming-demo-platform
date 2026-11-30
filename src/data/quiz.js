@@ -5,7 +5,8 @@ export const quizChapters = [
   { id: 'loop', title: '循环结构' },
   { id: 'array', title: '数组与字符串' },
   { id: 'func', title: '函数与递归' },
-  { id: 'algo', title: '基础算法' }
+  { id: 'algo', title: '基础算法' },
+  { id: 'struct', title: '结构体' }
 ]
 
 export const questions = [
@@ -80,5 +81,41 @@ export const questions = [
     q: '使用二分查找的前提条件是？',
     options: ['数组必须有序', '数组必须无序', '数组长度必须是偶数', '元素必须互不相同'], answer: '数组必须有序',
     explain: '二分查找每次排除一半区间，依赖"有序"这一前提来判断目标位于哪一侧。'
+  },
+  {
+    id: 'lp1', chapter: 'loop', type: 'choice',
+    q: 'while 循环中忘记更新循环变量（如 i ← i + 1），最可能发生什么？',
+    options: ['死循环', '循环只执行一次', '立即报错', '结果变大'], answer: '死循环',
+    explain: '条件永远不变就永远不会变成假，循环无法退出，形成死循环。'
+  },
+  {
+    id: 'lp2', chapter: 'loop', type: 'bool',
+    q: '判断题：想累加 1 到 n，却写成 for i ← 1 to n-1，会少算最后一项 n。',
+    options: ['正确', '错误'], answer: '正确',
+    explain: '这就是典型的"差一错误"：上界写成 n-1，循环变量只取到 n-1。'
+  },
+  {
+    id: 's1', chapter: 'struct', type: 'choice',
+    q: '要访问记录 s 中的"成绩"字段，正确的写法是？',
+    options: ['s[成绩]', 's.成绩', '成绩.s', 's->成绩'], answer: 's.成绩',
+    explain: '记录（结构体）用"记录名.字段名"访问成员，例如 s.成绩。'
+  },
+  {
+    id: 's2', chapter: 'struct', type: 'fill',
+    q: '执行 s1 ← 学生{成绩:85}；s2 ← s1；s2.成绩 ← 95 后，s1.成绩 = ？',
+    answer: '85',
+    explain: '记录赋值是整体拷贝，s2 是独立副本；修改 s2 的字段不会影响 s1。'
+  },
+  {
+    id: 's3', chapter: 'struct', type: 'bool',
+    q: '判断题：记录数组中，每个元素都可以是一条包含多个字段的记录。',
+    options: ['正确', '错误'], answer: '正确',
+    explain: '记录数组 = 数组 + 记录：用下标定位元素，再用字段名访问成员，如 学生表[i].成绩。'
+  },
+  {
+    id: 's4', chapter: 'struct', type: 'choice',
+    q: '伪代码中的"记录 { 姓名, 成绩 }"，在 C 语言中对应什么？',
+    options: ['数组', 'struct 结构体', '函数', '指针'], answer: 'struct 结构体',
+    explain: '语言无关口径下伪代码用"记录"讲概念，C 中对应 struct，Python 中常用 dict 或 dataclass。'
   }
 ]

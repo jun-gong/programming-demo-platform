@@ -46,6 +46,43 @@ while low <= high
         end
     end
 end`
+  },
+  {
+    name: '记录基础',
+    code: `记录 学生 { 姓名, 成绩 }
+s ← 学生{姓名:"张三", 成绩:85}
+output s.姓名
+s.成绩 ← 92
+output s.成绩`
+  },
+  {
+    name: '记录数组',
+    code: `记录 学生 { 姓名, 成绩 }
+学生表 ← [学生{姓名:"张三", 成绩:85}, 学生{姓名:"李四", 成绩:92}, 学生{姓名:"王五", 成绩:78}]
+最高分 ← 学生表[0].成绩
+优胜者 ← 学生表[0].姓名
+for i ← 1 to 2
+    if 学生表[i].成绩 > 最高分 then
+        最高分 ← 学生表[i].成绩
+        优胜者 ← 学生表[i].姓名
+    end
+end
+output 优胜者
+output 最高分`
+  },
+  {
+    name: 'break / continue',
+    code: `sum ← 0
+for i ← 1 to 10
+    if i == 5 then
+        break
+    end
+    if i == 2 then
+        continue
+    end
+    sum ← sum + i
+end
+output sum`
   }
 ]
 
@@ -177,6 +214,9 @@ onBeforeUnmount(() => {
           <code>分支 if 条件 then … else … end</code>
           <code>循环 for i ← 1 to n … end / while 条件 do … end</code>
           <code>数组 [1, 2, 3] · 内置 len / floor / abs</code>
+          <code>记录 定义：记录 学生 { 姓名, 成绩 } · 学生{姓名:"张三", 成绩:85}</code>
+          <code>成员访问 s.成绩 / a[i].成绩 · 修改 s.成绩 ← 92</code>
+          <code>循环控制 break / 跳出、continue / 继续</code>
           <code>中英文关键字均可，如 若/则/否则/结束、当/时</code>
         </div>
         <div class="lab-actions">
