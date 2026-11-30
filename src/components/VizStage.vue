@@ -8,6 +8,9 @@ import RecursionTreeViz from '../vis/RecursionTreeViz.vue'
 import SortViz from '../vis/SortViz.vue'
 import SearchViz from '../vis/SearchViz.vue'
 import TraceViz from '../vis/TraceViz.vue'
+import PointerViz from '../vis/PointerViz.vue'
+import PointerArrayViz from '../vis/PointerArrayViz.vue'
+import PointerParamViz from '../vis/PointerParamViz.vue'
 
 defineProps({ viz: { type: Object, required: true } })
 
@@ -20,7 +23,10 @@ const components = {
   recursion: RecursionTreeViz,
   sort: SortViz,
   search: SearchViz,
-  trace: TraceViz
+  trace: TraceViz,
+  pointer: PointerViz,
+  pointerarray: PointerArrayViz,
+  pointerparam: PointerParamViz
 }
 </script>
 
